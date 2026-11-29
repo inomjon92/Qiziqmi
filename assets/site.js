@@ -5,14 +5,14 @@ window.SOHALAR = [
   {slug:'mikrochip',t:'Mikrochip',s:'Kremniydan protsessorgacha',ready:true},
   {slug:'avtomobil',t:'Avtomobil',s:'Ichki yonuv, elektr, gibrid',ready:true},
   {slug:'batareyalar',t:'Batareyalar',s:'Litiy-ion va kelajak',ready:true},
-  {slug:'aes',t:'Atom elektr stansiyasi',s:'Reaktor, bug\', turbina'},
-  {slug:'yadro',t:'Yadro texnologiyasi',s:'Bo\'linish va sintez'},
-  {slug:'quyosh-shamol',t:'Quyosh va shamol',s:'Panel, turbina, energiya'},
+  {slug:'aes',t:'Atom elektr stansiyasi',s:'Reaktor, bug\', turbina',ready:true},
+  {slug:'yadro',t:'Yadro texnologiyasi',s:'Bo\'linish va sintez',ready:true},
+  {slug:'quyosh-shamol',t:'Quyosh va shamol',s:'Panel, turbina, energiya',ready:true},
   {slug:'samolyot',t:'Samolyot',s:'Ko\'tarish kuchi, dvigatel'},
   {slug:'raketa',t:'Raketa',s:'Reaktiv harakat, orbita'},
   {slug:'gps',t:'Sun\'iy yo\'ldosh va GPS',s:'Orbita, atom soati'},
   {slug:'internet',t:'Internet',s:'Paketlar, optik tola'},
-  {slug:'bankomat',t:'Bankomat',s:'Karta, PIN, pul kassetalari'},
+  {slug:'bankomat',t:'Bankomat',s:'Karta, PIN, pul kassetalari',ready:true},
   {slug:'suniy-intellekt',t:'Sun\'iy intellekt',s:'Neyron tarmoqlar'},
   {slug:'kvant-kompyuter',t:'Kvant kompyuter',s:'Kubitlar, superpozitsiya'},
   {slug:'robotlar',t:'Robotlar',s:'Sensor, miya, harakat'},
@@ -29,7 +29,7 @@ window.SOHALAR = [
   if(hdr){
     hdr.className='hdr';
     hdr.innerHTML=`<div class="wrap"><a class="logo" href="${pre}"><i></i>Qanday ishlaydi</a>
-    <nav class="hnav" aria-label="Sohalar">${SOHALAR.filter(x=>x.ready).map(x=>`<a href="${pre}sohalar/${x.slug}/"${x.slug===here?' class="on" aria-current="page"':''}>${esc(x.t)}</a>`).join('')}<a href="${pre}#sohalar">Barcha sohalar</a></nav>
+    <nav class="hnav" aria-label="Sohalar">${SOHALAR.filter(x=>x.slug===here).map(x=>`<a href="${pre}sohalar/${x.slug}/"${x.slug===here?' class="on" aria-current="page"':''}>${esc(x.t)}</a>`).join('')}<a href="${pre}#sohalar">Barcha sohalar</a></nav>
     <button class="tbtn" id="tbtn" aria-label="Yorug'/qorong'i rejim">◐</button></div>`;
     document.getElementById('tbtn').onclick=()=>{const n=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=n;try{localStorage.setItem('qi-theme',n)}catch(e){}};
   }
