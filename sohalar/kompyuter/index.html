@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kompyuter qanday ishlaydi — Qanday ishlaydi</title>
+<meta name="description" content="Kompyuter qanday yasaladi va qanday ishlaydi: protsessor, xotira, ikkilik tizim, mantiqiy elementlar, chip ishlab chiqarish, turlari. Interaktiv sxemalar va viktorina.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:clamp(32px,5vw,72px)}
+.hero .fig{min-height:440px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.stat{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--glass)}
+.stat b{display:block;font:700 clamp(17px,2vw,24px) Unbounded;color:var(--c);white-space:nowrap}
+.stat span{font-size:13px;color:var(--mute)}
+.hot{cursor:pointer;outline:none}
+.hot rect,.hot path,.hot circle{transition:fill .2s,stroke .2s,filter .2s}
+.hot:hover .b,.hot:focus-visible .b,.hot.on .b{stroke:var(--m);filter:drop-shadow(0 0 6px var(--m))}
+.hot.on .b{fill:rgba(255,61,154,.15)}
+.info h3{font-size:24px;color:var(--c)}
+.info .spec{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:14px;font-size:14px}
+.info .spec dt{color:var(--mute)}.info .spec dd{margin:0;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--c);color:var(--c);box-shadow:var(--glow)}
+.tl{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px}
+.tl .it{flex:0 0 260px;scroll-snap-align:start}
+.tl .y{font:700 34px Unbounded;color:var(--c)}
+.tl .it p{font-size:15px;color:var(--mute);margin:0}
+.tl .it b{display:block;margin:6px 0}
+.tlnav{display:flex;gap:8px;margin-top:6px}
+.cpu{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+.regs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.reg{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass2);text-align:center}
+.reg small{display:block;color:var(--mute);font-size:12px}
+.reg b{font:700 20px Unbounded;transition:color .3s}
+.reg.fl b{color:var(--m)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.stage{padding:10px;border-radius:12px;border:1px solid var(--line);text-align:center;font-weight:700;color:var(--mute);font-size:14px}
+.stage.on{border-color:var(--c);color:var(--ink);background:rgba(62,232,255,.12);box-shadow:var(--glow)}
+.ram td{font-family:ui-monospace,Menlo,monospace;font-size:14px;padding:7px 10px}
+.ram tr.hi td{background:rgba(255,61,154,.16)}
+.ram tr.pc td:first-child{color:var(--c);font-weight:700}
+.msg{min-height:52px;padding:12px 14px;border-radius:12px;background:var(--glass2);border-left:3px solid var(--c);font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:16px 0}
+.bit{aspect-ratio:1/1.2;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--mute);font:700 clamp(18px,3vw,28px) Unbounded;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bit small{font:500 11px Manrope}
+.bit[aria-pressed=true]{border-color:var(--c);color:var(--c);background:rgba(62,232,255,.12);box-shadow:var(--glow)}
+.numrow{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.numrow input{width:120px;font:700 22px Unbounded;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink)}
+.numrow output{font:600 16px Manrope;color:var(--mute)}
+.numrow output b{color:var(--ink)}
+.lamp{width:72px;height:72px;border-radius:50%;border:2px solid var(--line);background:var(--glass2);transition:.3s}
+.lamp.on{background:radial-gradient(circle at 40% 35%,#fff,var(--g) 45%,transparent 75%);border-color:var(--g);box-shadow:0 0 40px var(--g)}
+.gate{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px}
+.tt td,.tt th{text-align:center;padding:6px 10px}
+.tt tr.hi td{background:rgba(182,255,62,.14);color:var(--ink);font-weight:700}
+.mem .row{display:grid;grid-template-columns:120px minmax(0,1fr) 110px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mem .bar{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--c),var(--m));box-shadow:var(--glow);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.mem.in .bar{transform:scaleX(1)}
+.mem .row b{font-weight:700}.mem .row span{text-align:right;color:var(--mute);font-size:14px;white-space:nowrap}
+.mk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.mk .panel{padding:18px}
+.mk svg{width:100%;height:90px;display:block;margin-bottom:10px}
+.mk .no{font:700 13px Unbounded;color:var(--m)}
+.vid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:20px}
+.vid .frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--glass2)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .empty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--mute);height:100%;text-align:center;padding:16px}
+.vid .empty i{width:56px;height:56px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;box-shadow:var(--glow);font-style:normal;color:var(--c)}
+#quiz .q{font:600 clamp(19px,2.4vw,24px)/1.3 Unbounded;margin:14px 0 18px}
+#quiz .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#quiz .opts button{min-height:56px;text-align:left;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);cursor:pointer;font-weight:600}
+#quiz .opts button:hover:not(:disabled){border-color:var(--c)}
+#quiz .ok{border-color:var(--g)!important;background:rgba(182,255,62,.16)!important}
+#quiz .no{border-color:var(--m)!important;background:rgba(255,61,154,.16)!important}
+#quiz .ex{margin-top:14px;color:var(--mute);min-height:24px}
+.pbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--m));transition:width .4s}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}
+.gl dt{font:600 16px Unbounded;color:var(--c)}.gl dd{margin:4px 0 0;color:var(--mute);font-size:15px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.hero,.cpu{grid-template-columns:minmax(0,1fr)}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mk{grid-template-columns:minmax(0,1fr)}#quiz .opts{grid-template-columns:minmax(0,1fr)}.mem .row{grid-template-columns:90px minmax(0,1fr);}.mem .row span{grid-column:1/-1;text-align:left}.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.regs{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .fig{min-height:320px}}
+</style>
+</head>
+<body data-slug="kompyuter" data-root="/">
+<canvas id="stars" aria-hidden="true"></canvas>
+<header id="hdr"></header>
+
+<main>
+<!-- HERO -->
+<section class="wrap hero">
+  <div>
+    <span class="kick">Soha 01 / 17</span>
+    <h1>Kompyuter <span class="grad">qanday ishlaydi</span></h1>
+    <p class="lead" style="margin-top:18px">Kompyuter — hamma narsani 0 va 1 ga aylantiradigan mashina. Ichidagi milliardlab mitti kalitlar (tranzistorlar) sekundiga milliardlab marta yonib-o'chib, matn, rasm, o'yin va sun'iy intellektni hisoblaydi.</p>
+    <div class="ctl"><a class="btn" href="#tuzilish">Ichiga qarash</a><a class="btn ghost" href="#viktorina">Viktorina</a></div>
+    <div class="stats">
+      <div class="stat"><b>100+ mlrd</b><span>tranzistor bitta chipda</span></div>
+      <div class="stat"><b>~5 GHz</b><span>sekundiga 5 mlrd takt</span></div>
+      <div class="stat"><b>3 nm</b><span>zamonaviy texjarayon</span></div>
+    </div>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 440 440">
+      <defs>
+        <radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3ee8ff" stop-opacity=".55"/><stop offset="1" stop-color="#3ee8ff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2b52"/><stop offset="1" stop-color="#0b1226"/></linearGradient>
+      </defs>
+      <circle cx="220" cy="220" r="200" fill="url(#cg)"/>
+      <g class="s-dim"><circle cx="220" cy="220" r="190"/><circle cx="220" cy="220" r="150" stroke-dasharray="2 8"/></g>
+      <g id="traces"></g>
+      <rect x="150" y="150" width="140" height="140" rx="14" fill="url(#chip)" stroke="#3ee8ff" stroke-width="2"/>
+      <rect x="172" y="172" width="96" height="96" rx="8" fill="none" stroke="#ff3d9a" stroke-width="1.5" opacity=".9"/>
+      <g fill="#3ee8ff" opacity=".7" id="pins"></g>
+      <text x="220" y="215" text-anchor="middle" style="font:700 22px Unbounded;fill:#e9f1ff">CPU</text>
+      <text x="220" y="238" text-anchor="middle" style="font:600 11px Manrope;fill:#8a97b3">8 yadro · 5 GHz</text>
+      <g class="spin" style="transform-origin:220px 220px;transform-box:view-box"><circle cx="220" cy="30" r="5" fill="#ff3d9a"/><circle cx="410" cy="220" r="4" fill="#3ee8ff"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- TUZILISH -->
+<section id="tuzilish" class="wrap rv">
+  <span class="kick">Ichki tuzilish</span>
+  <h2>Ona plata: qismni bosing</h2>
+  <p class="lead">Har bir qism o'z vazifasini bajaradi, hammasi ona plata orqali bog'langan.</p>
+  <div class="g2" style="margin-top:24px">
+    <div class="panel glow"><div class="fig" style="min-height:400px">
+      <svg viewBox="0 0 600 470" id="mb" role="group" aria-label="Ona plata sxemasi">
+        <rect x="10" y="10" width="580" height="450" rx="16" fill="rgba(20,40,70,.35)" stroke="var(--line)"/>
+        <g class="s-dim" id="mbtr"></g>
+        <g class="hot" data-k="io" tabindex="0" role="button" aria-label="Portlar"><rect class="b" x="24" y="40" width="54" height="200" rx="6" fill="rgba(62,232,255,.06)" stroke="var(--c)"/><text x="51" y="150" text-anchor="middle" class="s-lbl" transform="rotate(-90 51 150)">USB · HDMI · LAN</text></g>
+        <g class="hot" data-k="cpu" tabindex="0" role="button" aria-label="Protsessor"><rect class="b" x="200" y="60" width="140" height="140" rx="10" fill="rgba(62,232,255,.08)" stroke="var(--c)" stroke-width="2"/><rect x="225" y="85" width="90" height="90" rx="6" fill="none" stroke="var(--m)"/><text x="270" y="135" text-anchor="middle" class="s-lbl" style="font-size:16px">CPU</text></g>
+        <g class="hot" data-k="ram" tabindex="0" role="button" aria-label="Operativ xotira"><rect class="b" x="380" y="40" width="96" height="200" rx="6" fill="rgba(62,232,255,.04)" stroke="var(--c)"/><g fill="var(--c)" opacity=".5"><rect x="392" y="50" width="12" height="180" rx="2"/><rect x="414" y="50" width="12" height="180" rx="2"/><rect x="436" y="50" width="12" height="180" rx="2"/><rect x="458" y="50" width="12" height="180" rx="2"/></g><text x="428" y="258" text-anchor="middle" class="s-lbl">RAM</text></g>
+        <g class="hot" data-k="psu" tabindex="0" role="button" aria-label="Quvvat ulagichi"><rect class="b" x="510" y="60" width="50" height="150" rx="6" fill="rgba(62,232,255,.04)" stroke="var(--c)"/><text x="535" y="140" text-anchor="middle" class="s-lbl" transform="rotate(-90 535 140)">24-pin quvvat</text></g>
+        <g class="hot" data-k="ssd" tabindex="0" role="button" aria-label="SSD disk"><rect class="b" x="110" y="250" width="230" height="34" rx="6" fill="rgba(62,232,255,.06)" stroke="var(--c)"/><text x="225" y="272" text-anchor="middle" class="s-lbl">M.2 NVMe SSD</text></g>
+        <g class="hot" data-k="gpu" tabindex="0" role="button" aria-label="Videokarta"><rect class="b" x="40" y="310" width="360" height="70" rx="8" fill="rgba(255,61,154,.06)" stroke="var(--c)"/><circle cx="120" cy="345" r="24" class="s-line"/><circle cx="220" cy="345" r="24" class="s-line"/><circle cx="320" cy="345" r="24" class="s-line"/><text x="220" y="400" text-anchor="middle" class="s-lbl">GPU — videokarta (PCIe)</text></g>
+        <g class="hot" data-k="chipset" tabindex="0" role="button" aria-label="Chipset"><rect class="b" x="440" y="300" width="90" height="90" rx="10" fill="rgba(62,232,255,.06)" stroke="var(--c)"/><text x="485" y="350" text-anchor="middle" class="s-lbl">Chipset</text></g>
+        <g class="hot" data-k="bios" tabindex="0" role="button" aria-label="BIOS va batareya"><circle class="b" cx="470" cy="425" r="18" fill="rgba(62,232,255,.06)" stroke="var(--c)"/><text x="440" y="430" text-anchor="end" class="s-lbl">BIOS / CMOS</text></g>
+      </svg>
+    </div></div>
+    <div class="panel info" id="info" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- TARIX -->
+<section class="wrap rv">
+  <span class="kick">Tarix</span>
+  <h2>Xonadek mashinadan cho'ntakka</h2>
+  <div class="tl" id="tl"></div>
+  <div class="tlnav"><button class="btn ghost" id="tlp" aria-label="Oldingi">←</button><button class="btn ghost" id="tln" aria-label="Keyingi">→</button></div>
+</section>
+
+<!-- CPU SIMULYATOR -->
+<section id="ishlash" class="wrap rv">
+  <span class="kick">Ishlash prinsipi</span>
+  <h2>Protsessor ichida: 2 + 3 qanday hisoblanadi</h2>
+  <p class="lead">Har bir buyruq 3 bosqichdan o'tadi: <b>olish</b> (fetch), <b>tushunish</b> (decode), <b>bajarish</b> (execute). Qadamma-qadam kuzating.</p>
+  <div class="cpu" style="margin-top:20px">
+    <div class="panel glow">
+      <div class="stages"><div class="stage" id="st0">1. Olish</div><div class="stage" id="st1">2. Tushunish</div><div class="stage" id="st2">3. Bajarish</div></div>
+      <div class="regs">
+        <div class="reg" id="rPC"><small>PC — hisoblagich</small><b>0</b></div>
+        <div class="reg" id="rIR"><small>IR — buyruq</small><b style="font-size:13px">—</b></div>
+        <div class="reg" id="rA"><small>A registr</small><b>0</b></div>
+        <div class="reg" id="rB"><small>B registr</small><b>0</b></div>
+      </div>
+      <p class="msg" id="cmsg" style="margin-top:14px">«Qadam» tugmasini bosing.</p>
+      <div class="ctl"><button class="btn" id="cstep">Qadam →</button><button class="btn ghost" id="cauto">▶ Avto</button><button class="btn ghost" id="creset">Qaytadan</button></div>
+    </div>
+    <div class="panel">
+      <h3>RAM (xotira)</h3>
+      <table class="ram"><thead><tr><th>Manzil</th><th>Tarkib</th><th>Ma'nosi</th></tr></thead><tbody id="ramb"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- IKKILIK -->
+<section class="wrap rv">
+  <div class="g2">
+    <div class="panel">
+      <span class="kick">Ikkilik tizim</span>
+      <h2>Hamma narsa — 0 va 1</h2>
+      <p>1 bit = bitta kalit (yoniq/o'chiq). 8 bit = 1 bayt, u 0 dan 255 gacha son yoki bitta harfni saqlaydi. Bitlarni bosing yoki son kiriting.</p>
+      <div class="bits" id="bits"></div>
+      <div class="numrow"><label>O'nlik: <input type="number" id="dec" min="0" max="255" value="65" inputmode="numeric"></label><output id="bout"></output></div>
+    </div>
+    <div class="panel">
+      <span class="kick">Mantiqiy elementlar</span>
+      <h2>Tranzistordan mantiqqa</h2>
+      <p>Bir nechta tranzistor birlashib «mantiqiy element» hosil qiladi. Millionlab elementdan qo'shuvchi, xotira va butun protsessor quriladi.</p>
+      <div class="chips" id="gsel"></div>
+      <div class="gate"><button class="chip" id="inA" aria-pressed="false">A = 0</button><button class="chip" id="inB" aria-pressed="false">B = 0</button><span style="font-size:24px">→</span><div class="lamp" id="lamp" aria-label="Natija"></div><b id="gout" style="font:700 22px Unbounded">0</b></div>
+      <table class="tt" style="margin-top:16px;max-width:300px"><thead><tr><th>A</th><th>B</th><th>Natija</th></tr></thead><tbody id="ttb"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- XOTIRA -->
+<section class="wrap rv">
+  <span class="kick">Xotira ierarxiyasi</span>
+  <h2>Qanchalik yaqin — shunchalik tez</h2>
+  <p class="lead">Protsessorga yaqin xotira juda tez, lekin kichik va qimmat. Uzoqroq — katta va arzon, lekin sekin. Chiziq uzunligi — kutish vaqti (logarifmik shkala).</p>
+  <div class="panel mem rv" id="mem" style="margin-top:20px"></div>
+</section>
+
+<!-- YASALISH -->
+<section id="yasalish" class="wrap rv">
+  <span class="kick">Qanday yasaladi</span>
+  <h2>Qumdan protsessorgacha: 8 bosqich</h2>
+  <p class="lead">Bitta chip zavodda 3 oygacha yo'l bosadi va 1000 dan ortiq texnologik amaldan o'tadi. Zavod ichi kasalxona operatsiya xonasidan minglab marta toza.</p>
+  <div class="mk" id="mk"></div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Keyin: kompyuterni yig'ish</h3>
+    <ol class="steps" style="margin-top:14px" id="asm"></ol>
+  </div>
+</section>
+
+<!-- TURLARI -->
+<section class="wrap rv">
+  <span class="kick">Turlari</span>
+  <h2>Kompyuter turlari</h2>
+  <div class="panel scroll" style="margin-top:20px"><table class="stack" id="types"></table></div>
+</section>
+
+<!-- VIDEO -->
+<section class="wrap rv" id="video">
+  <span class="kick">Video</span>
+  <h2>Ko'rib o'rganing</h2>
+  <div class="vid" id="vid"></div>
+</section>
+
+<!-- VIKTORINA -->
+<section class="wrap rv" id="viktorina">
+  <span class="kick">Viktorina</span>
+  <h2>Bilimingizni sinang</h2>
+  <div class="panel glow" id="quiz" style="margin-top:20px"></div>
+</section>
+
+<!-- LUG'AT -->
+<section class="wrap rv">
+  <span class="kick">Lug'at</span>
+  <h2>Atamalar</h2>
+  <dl class="gl" id="gl"></dl>
+</section>
+
+<section class="wrap">
+  <div class="panel next"><div><span class="tag">Keyingi soha · 02</span><h3 style="font-size:26px;margin:6px 0 0">Smartfon qanday ishlaydi</h3></div><a class="btn" href="/sohalar/smartfon/">Davom etish →</a></div>
+</section>
+</main>
+<footer id="ftr"></footer>
+
+<script src="/assets/site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* hero: izlar va oyoqchalar */
+{
+  let t='',p='';
+  for(let i=0;i<8;i++){const o=165+i*16;
+    p+=`<rect x="${o}" y="140" width="6" height="10"/><rect x="${o}" y="290" width="6" height="10"/><rect x="140" y="${o}" width="10" height="6"/><rect x="290" y="${o}" width="10" height="6"/>`;}
+  const L=[[168,140,168,60,90,60],[200,140,200,40],[240,140,240,80,330,80,330,30],[272,140,272,100,380,100],[300,168,360,168,360,120,410,120],[300,200,420,200],[300,240,380,240,380,330],[300,272,340,272,340,400],[272,300,272,420],[240,300,240,360,150,360,150,410],[200,300,200,340,60,340],[140,272,80,272,80,300,30,300],[140,240,20,240],[140,200,100,200,100,140,40,140],[140,168,120,168,120,90]];
+  for(const a of L){let d='M'+a[0]+' '+a[1];for(let i=2;i<a.length;i+=2)d+='L'+a[i]+' '+a[i+1];
+    t+=`<path d="${d}" fill="none" stroke="#3ee8ff" stroke-opacity=".28" stroke-width="1.5"/><path d="${d}" fill="none" stroke="${Math.random()>.5?'#3ee8ff':'#ff3d9a'}" stroke-width="2.2" class="flow" style="animation-duration:${(1+Math.random()*1.5).toFixed(2)}s;stroke-dasharray:4 40"/><circle cx="${a[a.length-2]}" cy="${a[a.length-1]}" r="3.5" fill="#3ee8ff"/>`;}
+  $('traces').innerHTML=t;$('pins').innerHTML=p;
+}
+
+/* ona plata */
+const PARTS={
+ cpu:['Protsessor (CPU)','Kompyuterning «miyasi». Dastur buyruqlarini birin-ketin (va parallel) bajaradi: hisoblaydi, solishtiradi, ma\'lumotni ko\'chiradi.',[['Tranzistorlar','10–100+ mlrd'],['Yadrolar','4–24 (uy kompyuterida)'],['Chastota','3–6 GHz'],['Quvvat','35–250 Vt']],'Ichida: arifmetik-mantiqiy blok (ALU), boshqaruv bloki, registrlar va kesh xotira.'],
+ ram:['Operativ xotira (RAM)','Hozir ishlayotgan dasturlar va ma\'lumotlar shu yerda turadi. Juda tez, lekin tok o\'chsa hammasi o\'chadi.',[['Hajm','8–64 GB'],['Turi','DDR4 / DDR5'],['Tezlik','~50–100 GB/s'],['Kutish','~80–100 ns']],'Har bir bit — kichik kondensator; zaryad bor = 1, yo\'q = 0. Sekundiga o\'nlab marta yangilanib turadi.'],
+ ssd:['SSD disk','Doimiy xotira: operatsion tizim, fayllar, o\'yinlar. Tok o\'chsa ham saqlanadi.',[['Hajm','0,5–4 TB'],['Tezlik','3–14 GB/s (NVMe)'],['Ichida','NAND flesh chiplari'],['Harakatlanuvchi qism','yo\'q']],'Flesh xotira yacheykasi elektronlarni izolyatsiyalangan «qopqon»da ushlab turadi. Eski HDD esa aylanuvchi magnit disk ishlatadi.'],
+ gpu:['Videokarta (GPU)','Minglab kichik yadrolar bir vaqtda ishlaydi: 3D grafika, video va sun\'iy intellekt hisoblari uchun ideal.',[['Yadrolar','2 000–20 000+'],['Video xotira','8–32 GB'],['Quvvat','100–600 Vt'],['Ulanish','PCIe x16']],'CPU — bir nechta aqlli ishchi, GPU — minglab oddiy ishchi. Rasmdagi millionlab pikselni parallel hisoblash uchun aynan shu kerak.'],
+ psu:['Quvvat ulagichi','Quvvat bloki (PSU) rozetkadagi 220 V o\'zgaruvchan tokni kompyuter uchun past kuchlanishli doimiy tokka aylantiradi.',[['Chiqish','12 V, 5 V, 3,3 V'],['Quvvat','450–1200 Vt'],['FIK','85–94% (80 Plus)'],['Ulagich','24-pin ATX']],'Protsessor yonidagi kuchlanish regulyatorlari (VRM) 12 V ni ~1 V ga tushiradi.'],
+ chipset:['Chipset','Qo\'shimcha qurilmalar (USB, SATA, tarmoq, audio) bilan protsessor orasidagi «dispetcher».',[['Vazifa','Kirish-chiqish boshqaruvi'],['Ulanish','CPU bilan DMI/PCIe']],'Ko\'p funksiyalar hozir protsessorning o\'ziga ko\'chgan, chipset qolgan portlarni kengaytiradi.'],
+ io:['Portlar (I/O)','Tashqi dunyo bilan aloqa: klaviatura, sichqoncha, monitor, internet, fleshka.',[['USB','USB-A, USB-C, Thunderbolt'],['Video','HDMI, DisplayPort'],['Tarmoq','Ethernet, Wi-Fi'],['Audio','3,5 mm']],'Har bir port o\'z protokoli bo\'yicha ma\'lumotni bitlarga aylantirib uzatadi.'],
+ bios:['BIOS / UEFI','Kompyuter yoqilganda birinchi ishga tushadigan dastur: qurilmalarni tekshiradi va operatsion tizimni yuklaydi.',[['Saqlanadi','Flesh chipda'],['Batareya','CR2032 — soat va sozlamalar']],'Yoqish ketma-ketligi: quvvat → BIOS/UEFI → POST sinovi → yuklovchi → Windows/Linux/macOS.']
+};
+const showPart=k=>{const p=PARTS[k];
+  document.querySelectorAll('.hot').forEach(h=>h.classList.toggle('on',h.dataset.k===k));
+  $('info').innerHTML=`<span class="kick">Tanlangan qism</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><dl class="spec">${p[2].map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><p style="margin-top:14px;color:var(--mute)">${esc(p[3])}</p>`;};
+document.querySelectorAll('.hot').forEach(h=>{h.addEventListener('click',()=>showPart(h.dataset.k));h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPart(h.dataset.k)}})});
+$('mbtr').innerHTML=['M340 130H380','M270 200V250','M340 267H440V300','M400 345H440','M200 130H78','M510 135H476','M220 310V284'].map(d=>`<path d="${d}"/><path d="${d}" class="flow" style="stroke:var(--c);stroke-dasharray:3 14"/>`).join('');
+showPart('cpu');
+
+/* tarix */
+const TL=[['1837','Analitik mashina','Charlz Bebbij birinchi dasturlanadigan mexanik kompyuter loyihasini chizdi. Ada Lavleys unga birinchi dasturni yozdi.'],
+['1936','Tyuring mashinasi','Alan Tyuring har qanday hisobni bajaradigan mashinaning matematik modelini taklif qildi.'],
+['1945','ENIAC','17 468 ta elektron lampa, 27 tonna, bir xona. Sekundiga ~5 000 qo\'shish.'],
+['1947','Tranzistor','Bell Labs: lampani almashtiruvchi kichik, tejamkor kalit. Barcha zamonaviy elektronika asosi.'],
+['1958','Integral sxema','Jek Kilbi bir nechta tranzistorni bitta kristallga joyladi — mikrochip tug\'ildi.'],
+['1971','Intel 4004','Birinchi tijoriy mikroprotsessor: 2 300 tranzistor, 740 kHz.'],
+['1981','IBM PC','Shaxsiy kompyuter ofis va uylarga kirdi; standart arxitektura bugungacha davom etmoqda.'],
+['1984','Grafik interfeys','Macintosh sichqoncha, oyna va belgilarni ommalashtirdi.'],
+['1991','World Wide Web','Internet sahifalari hammaga ochildi — kompyuterlar global tarmoqqa ulandi.'],
+['2007','Cho\'ntak kompyuter','Sensorli smartfonlar davri boshlandi.'],
+['2022','Exascale','Frontier superkompyuteri sekundiga 10¹⁸ dan ortiq amal bajardi.'],
+['Bugun','100+ mlrd tranzistor','Sun\'iy intellekt chiplari, 3 nm texjarayon, kvant kompyuterlar tajribada.']];
+$('tl').innerHTML=TL.map(t=>`<div class="panel it"><div class="y">${esc(t[0])}</div><b>${esc(t[1])}</b><p>${esc(t[2])}</p></div>`).join('');
+$('tlp').onclick=()=>$('tl').scrollBy({left:-280,behavior:RM?'auto':'smooth'});
+$('tln').onclick=()=>$('tl').scrollBy({left:280,behavior:RM?'auto':'smooth'});
+
+/* CPU simulyator */
+const PROG=[['LOAD A, [5]','A ← RAM[5]'],['LOAD B, [6]','B ← RAM[6]'],['ADD A, B','A ← A + B'],['STORE A, [7]','RAM[7] ← A'],['HALT','To\'xtash']];
+const ST=[];{
+  let s={pc:0,ir:'—',a:0,b:0,ram:[...PROG.map(p=>p[0]),'2','3','0'],hi:-1,stage:-1,msg:'«Qadam» tugmasini bosing.',fl:''};
+  ST.push({...s,ram:[...s.ram]});
+  const push=o=>{s={...s,...o};ST.push({...s,ram:[...s.ram]})};
+  const ex=[
+    ()=>push({stage:2,a:2,hi:5,fl:'A',msg:'Bajarish: RAM[5] dagi 2 soni A registrga yuklandi.'}),
+    ()=>push({stage:2,b:3,hi:6,fl:'B',msg:'Bajarish: RAM[6] dagi 3 soni B registrga yuklandi.'}),
+    ()=>push({stage:2,a:5,hi:-1,fl:'A',msg:'Bajarish: ALU (arifmetik-mantiqiy blok) 2 + 3 = 5 ni hisobladi, natija A da.'}),
+    ()=>{s.ram[7]='5';push({stage:2,hi:7,fl:'',msg:'Bajarish: A dagi 5 RAM[7] ga yozildi. Natija xotirada!'})},
+    ()=>push({stage:2,hi:-1,fl:'',msg:'Dastur tugadi. Haqiqiy protsessor bu siklni sekundiga milliardlab marta takrorlaydi.'})];
+  PROG.forEach((p,i)=>{
+    push({stage:0,ir:'—',hi:i,fl:'PC',msg:`Olish: PC = ${i}, protsessor RAM[${i}] dan buyruqni o'qiydi.`});
+    push({stage:1,ir:p[0],pc:i+1,hi:i,fl:'IR',msg:`Tushunish: «${p[0]}» — ${p[1]}. PC keyingi manzilga (${i+1}) o'tdi.`});
+    ex[i]();
+  });
+}
+let ci=0,timer=null;
+const MEAN=['buyruq','buyruq','buyruq','buyruq','buyruq','ma\'lumot','ma\'lumot','natija'];
+const drawCPU=()=>{const s=ST[ci];
+  [0,1,2].forEach(i=>$('st'+i).classList.toggle('on',s.stage===i));
+  $('rPC').querySelector('b').textContent=s.pc;$('rIR').querySelector('b').textContent=s.ir;$('rA').querySelector('b').textContent=s.a;$('rB').querySelector('b').textContent=s.b;
+  ['PC','IR','A','B'].forEach(r=>$('r'+r).classList.toggle('fl',s.fl===r));
+  $('cmsg').textContent=s.msg;
+  $('ramb').innerHTML=s.ram.map((v,i)=>`<tr class="${i===s.hi?'hi':''} ${i===s.pc&&s.stage!==2?'pc':''}"><td>${i}</td><td>${esc(v)}</td><td style="color:var(--mute);font-family:Manrope">${MEAN[i]}</td></tr>`).join('');
+  $('cstep').disabled=ci>=ST.length-1;
+};
+const stop=()=>{clearInterval(timer);timer=null;$('cauto').textContent='▶ Avto'};
+$('cstep').onclick=()=>{if(ci<ST.length-1){ci++;drawCPU()}};
+$('creset').onclick=()=>{stop();ci=0;drawCPU()};
+$('cauto').onclick=()=>{if(timer){stop();return}if(ci>=ST.length-1)ci=0;$('cauto').textContent='❚❚ To\'xtat';timer=setInterval(()=>{if(ci>=ST.length-1){stop();return}ci++;drawCPU()},1400)};
+drawCPU();
+
+/* ikkilik */
+let val=65;
+const drawBits=()=>{
+  $('bits').innerHTML=[7,6,5,4,3,2,1,0].map(b=>{const on=(val>>b)&1;return `<button class="bit" data-b="${b}" aria-pressed="${!!on}" aria-label="${2**b} biti">${on}<small>${2**b}</small></button>`}).join('');
+  $('dec').value=val;
+  const ch=val>=32&&val<127?String.fromCharCode(val):'—';
+  $('bout').innerHTML=`Ikkilik: <b>${val.toString(2).padStart(8,'0')}</b> · Hex: <b>${val.toString(16).toUpperCase().padStart(2,'0')}</b> · Belgi: <b>${esc(ch)}</b>`;
+};
+$('bits').addEventListener('click',e=>{const b=e.target.closest('.bit');if(!b)return;val^=1<<+b.dataset.b;drawBits()});
+$('dec').addEventListener('input',e=>{let v=parseInt(e.target.value,10);if(isNaN(v))return;val=Math.max(0,Math.min(255,v));drawBits()});
+drawBits();
+
+/* mantiqiy elementlar */
+const G={AND:(a,b)=>a&b,OR:(a,b)=>a|b,XOR:(a,b)=>a^b,NAND:(a,b)=>1-(a&b),NOT:a=>1-a};
+const GD={AND:'VA: ikkalasi 1 bo\'lsa — 1',OR:'YOKI: kamida bittasi 1 bo\'lsa — 1',XOR:'Faqat bittasi 1 bo\'lsa — 1 (qo\'shishda ishlatiladi)',NAND:'VA-EMAS: universal element, undan hamma narsani yasash mumkin',NOT:'EMAS: kirishni teskari qiladi'};
+let g='AND',A=0,B=0;
+const drawGate=()=>{
+  $('gsel').innerHTML=Object.keys(G).map(k=>`<button class="chip" data-g="${k}" aria-pressed="${k===g}">${k}</button>`).join('');
+  $('inA').textContent='A = '+A;$('inA').setAttribute('aria-pressed',!!A);
+  $('inB').textContent='B = '+B;$('inB').setAttribute('aria-pressed',!!B);$('inB').style.visibility=g==='NOT'?'hidden':'visible';
+  const o=G[g](A,B);$('lamp').classList.toggle('on',!!o);$('gout').textContent=o;
+  const rows=g==='NOT'?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+  $('ttb').innerHTML=rows.map(r=>`<tr class="${r[0]===A&&(g==='NOT'||r[1]===B)?'hi':''}"><td>${r[0]}</td><td>${g==='NOT'?'—':r[1]}</td><td>${G[g](r[0],r[1])}</td></tr>`).join('')+`<tr><td colspan="3" style="color:var(--mute);text-align:left;font-size:13px">${esc(GD[g])}</td></tr>`;
+};
+$('gsel').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){g=b.dataset.g;drawGate()}});
+$('inA').onclick=()=>{A^=1;drawGate()};$('inB').onclick=()=>{B^=1;drawGate()};
+drawGate();
+
+/* xotira ierarxiyasi */
+const MEM=[['Registr','~0,3 ns','< 1 KB',0.3],['L1 kesh','~1 ns','32–64 KB',1],['L2 kesh','~4 ns','1–2 MB',4],['L3 kesh','~12 ns','8–100 MB',12],['RAM','~90 ns','8–64 GB',90],['SSD (NVMe)','~50 µs','0,5–4 TB',5e4],['HDD','~8 ms','1–20 TB',8e6]];
+const lmax=Math.log10(8e6/0.1);
+$('mem').innerHTML=MEM.map(m=>`<div class="row"><b>${esc(m[0])}</b><div><div class="bar" style="width:${(Math.log10(m[3]/0.1)/lmax*100).toFixed(1)}%"></div></div><span>${esc(m[1])} · ${esc(m[2])}</span></div>`).join('')+`<p style="margin:14px 0 0;color:var(--mute);font-size:14px">Taqqoslash: agar registrdan o'qish 1 soniya bo'lsa, RAM — 5 daqiqa, HDD esa ~10 oy.</p>`;
+
+/* yasalish */
+const IC={
+ qum:'<path d="M10 80Q40 40 70 70T130 60T190 75V90H10Z" fill="none" stroke="var(--c)" stroke-width="2"/><g fill="var(--m)"><circle cx="60" cy="40" r="3"/><circle cx="90" cy="30" r="2"/><circle cx="120" cy="45" r="3"/><circle cx="150" cy="35" r="2"/></g>',
+ ingot:'<rect x="70" y="10" width="60" height="76" rx="30" fill="none" stroke="var(--c)" stroke-width="2"/><path d="M100 0V10" stroke="var(--m)" stroke-width="2"/><ellipse cx="100" cy="20" rx="30" ry="8" fill="none" stroke="var(--c)" opacity=".5"/>',
+ wafer:'<circle cx="100" cy="46" r="40" fill="none" stroke="var(--c)" stroke-width="2"/><g stroke="var(--line)"><path d="M60 26H140M60 46H140M60 66H140M80 6V86M100 6V86M120 6V86"/></g><circle cx="100" cy="46" r="40" fill="none" stroke="var(--m)" stroke-dasharray="4 6"/>',
+ lito:'<path d="M70 4H130L112 40H88Z" fill="none" stroke="var(--c)" stroke-width="2"/><path d="M100 40V70" stroke="var(--m)" stroke-width="3" class="flow"/><rect x="50" y="70" width="100" height="14" fill="none" stroke="var(--c)" stroke-width="2"/>',
+ etch:'<g fill="none" stroke="var(--c)" stroke-width="2"><path d="M30 80H170V60H150V40H130V60H110V30H90V60H70V45H50V60H30Z"/></g><g fill="var(--m)"><circle cx="60" cy="15" r="3"/><circle cx="100" cy="10" r="3"/><circle cx="140" cy="18" r="3"/></g>',
+ metal:'<g fill="none" stroke-width="2"><path d="M30 80H170" stroke="var(--c)"/><path d="M40 66H160" stroke="var(--c)" opacity=".8"/><path d="M50 52H150" stroke="var(--m)"/><path d="M60 38H140" stroke="var(--c)" opacity=".6"/><path d="M70 24H130" stroke="var(--m)" opacity=".7"/><path d="M60 80V38M100 80V24M140 80V38" stroke="var(--c)" stroke-dasharray="2 3"/></g>',
+ test:'<rect x="60" y="20" width="80" height="60" rx="6" fill="none" stroke="var(--c)" stroke-width="2"/><path d="M80 52L95 66L122 36" fill="none" stroke="var(--g)" stroke-width="4"/>',
+ pack:'<rect x="55" y="15" width="90" height="70" rx="8" fill="none" stroke="var(--c)" stroke-width="2"/><rect x="80" y="35" width="40" height="30" rx="3" fill="rgba(255,61,154,.25)" stroke="var(--m)"/><g stroke="var(--c)"><path d="M65 15V5M85 15V5M105 15V5M125 15V5M65 85V95M85 85V95M105 85V95M125 85V95"/></g>'};
+const MK=[['qum','Kvars qumi → kremniy','Qum (SiO₂) eritilib kremniy olinadi, keyin 99,9999999% gacha tozalanadi.'],
+['ingot','Monokristall o\'stirish','Eritmaga «urug\'» kristall botirilib, sekin aylantirib tortiladi: 300 mm diametrli silindr (ingot).'],
+['wafer','Plastinalarga kesish','Olmos arra bilan ~0,7 mm qalin plastinalar (wafer) kesiladi va ko\'zgudek silliqlanadi.'],
+['lito','Fotolitografiya','Fotorezist qoplanadi, 13,5 nm li EUV nur niqob orqali sxema naqshini «chizadi».'],
+['etch','Yemirish va legirlash','Ochiq joylar kimyoviy/plazma bilan yemiriladi, ionlar kiritilib tranzistor hosil bo\'ladi.'],
+['metal','Mis o\'tkazgichlar','Tranzistorlarni ulash uchun 10–15+ qatlam mis «yo\'l» yotqiziladi. Bosqichlar yuzlab marta takrorlanadi.'],
+['test','Sinov','Har bir chip plastina ustida elektr signal bilan tekshiriladi; nosozlari belgilanadi.'],
+['pack','Kesish va qadoqlash','Plastina chiplarga bo\'linadi, korpusga joylanadi, issiqlik qopqog\'i qo\'yiladi va yakuniy sinov.']];
+$('mk').innerHTML=MK.map((m,i)=>`<div class="panel rv"><svg viewBox="0 0 200 96" aria-hidden="true">${IC[m[0]]}</svg><div class="no">${String(i+1).padStart(2,'0')}</div><h3>${esc(m[1])}</h3><p style="margin:0;color:var(--mute);font-size:15px">${esc(m[2])}</p></div>`).join('');
+$('asm').innerHTML=['Ona plataga protsessor o\'rnatiladi, ustiga termopasta va sovutgich.','RAM modullari slotlarga, SSD M.2 ulagichga qo\'yiladi.','Plata korpusga mahkamlanadi, quvvat bloki ulanadi.','Videokarta PCIe slotga o\'rnatiladi, kabellar ulanadi.','Birinchi yoqish: BIOS qurilmalarni taniydi, operatsion tizim o\'rnatiladi.'].map(s=>`<li>${esc(s)}</li>`).join('');
+document.querySelectorAll('#mk .rv').forEach(el=>new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){el.classList.add('in');o.disconnect()}})).observe(el));
+
+/* turlari */
+const TY=[['Turi','Kimga','Quvvati','Misol vazifa'],
+['Statsionar (desktop)','Uy, ofis, o\'yinchilar','Yuqori, yangilanadi','Dizayn, o\'yin, montaj'],
+['Noutbuk','Talaba, sayohatchi','O\'rta–yuqori, batareyali','Ish, o\'qish'],
+['Monoblok','Ofis, uy','O\'rta','Ekran ichida kompyuter'],
+['Server','Kompaniyalar, bulut','Ko\'p yadro, 24/7','Saytlar, bank, Telegram'],
+['Superkompyuter','Olimlar, davlat','Millionlab yadro','Ob-havo, yadro fizikasi'],
+['O\'rnatilgan (embedded)','Har bir qurilmada','Kichik, tejamkor','Kir yuvish mashinasi, avtomobil'],
+['Kvant kompyuter','Laboratoriyalar','Kubitlarda, tajriba','Kimyo, kriptografiya']];
+$('types').innerHTML=`<thead><tr>${TY[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${TY.slice(1).map(r=>`<tr>${r.map((c,i)=>`<td data-l="${esc(TY[0][i])}">${i?esc(c):'<b>'+esc(c)+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+/* video: YouTube ID qo'shing → ['ID','Sarlavha'] */
+const VIDEOS=[];
+$('vid').innerHTML=VIDEOS.length?VIDEOS.map(v=>`<div><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v[0])}" title="${esc(v[1])}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p style="margin-top:8px;font-weight:600">${esc(v[1])}</p></div>`).join('')
+:['Protsessor ichida: tranzistordan buyruqqacha','Chip zavodi: qumdan protsessorgacha','Kompyuterni o\'zingiz yig\'ing'].map(t=>`<div><div class="frame"><div class="empty"><i>▶</i><span>Video tayyorlanmoqda</span></div></div><p style="margin-top:8px;font-weight:600">${esc(t)}</p></div>`).join('');
+
+/* viktorina */
+const Q=[['Kompyuterdagi eng kichik ma\'lumot birligi qaysi?',['Bayt','Bit','Kilobayt','Piksel'],1,'Bit — 0 yoki 1. 8 bit = 1 bayt.'],
+['Protsessor chiplari asosan qaysi moddadan yasaladi?',['Mis','Oltin','Kremniy','Grafit'],2,'Kremniy yarimo\'tkazgich — kvars qumidan olinadi.'],
+['Tok o\'chganda qaysi xotira tozalanadi?',['SSD','HDD','RAM','Fleshka'],2,'RAM vaqtinchalik xotira; zaryad yo\'qolsa ma\'lumot ham yo\'qoladi.'],
+['Protsessor buyruqni qaysi tartibda bajaradi?',['Bajarish → Olish → Tushunish','Olish → Tushunish → Bajarish','Tushunish → Olish → Bajarish','Saqlash → Olish → Bajarish'],1,'Fetch → Decode → Execute sikli.'],
+['01000001 ikkilik soni o\'nlikda nechaga teng?',['65','64','41','129'],0,'64 + 1 = 65. ASCII da bu «A» harfi.'],
+['Minglab kichik yadroli, grafika uchun protsessor?',['CPU','GPU','RAM','BIOS'],1,'GPU parallel hisoblashga mo\'ljallangan.'],
+['Eng tez xotira qaysi?',['RAM','L3 kesh','Registr','SSD'],2,'Registrlar protsessor ichida, ~0,3 ns.'],
+['Birinchi tijoriy mikroprotsessor?',['ENIAC','Intel 4004','IBM PC','Macintosh'],1,'1971-yil, 2 300 tranzistor.'],
+['Zamonaviy chiplarda sxema qanday nur bilan chiziladi?',['Infraqizil','Rentgen','Ekstremal ultrabinafsha (EUV)','Lazer ko\'rsatkich'],2,'EUV to\'lqin uzunligi 13,5 nm.'],
+['Kompyuter yoqilganda birinchi nima ishga tushadi?',['Windows','Brauzer','BIOS/UEFI','Antivirus'],2,'BIOS/UEFI qurilmalarni tekshirib, OT ni yuklaydi.']];
+let qi=0,sc=0;
+const drawQ=()=>{const z=$('quiz');
+  if(qi>=Q.length){const t=sc>=9?'Ajoyib! Siz haqiqiy muhandissiz.':sc>=6?'Yaxshi natija!':'Sahifani yana bir ko\'rib chiqing.';
+    z.innerHTML=`<div class="pbar"><i style="width:100%"></i></div><p class="q">Natija: <span class="grad">${sc} / ${Q.length}</span></p><p>${t}</p><button class="btn" id="qre">Qaytadan</button>`;$('qre').onclick=()=>{qi=0;sc=0;drawQ()};return;}
+  const [q,o]=Q[qi];
+  z.innerHTML=`<div class="pbar"><i style="width:${qi/Q.length*100}%"></i></div><p style="margin:12px 0 0;color:var(--mute);font-size:14px">Savol ${qi+1} / ${Q.length}</p><p class="q">${esc(q)}</p><div class="opts">${o.map((a,i)=>`<button data-i="${i}">${esc(a)}</button>`).join('')}</div><p class="ex" id="qex"></p>`;
+  z.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const r=Q[qi][2];if(+b.dataset.i===r)sc++;
+    z.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.i===r)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+    $('qex').textContent=Q[qi][3];setTimeout(()=>{qi++;drawQ()},1800)});
+};
+drawQ();
+
+/* lug'at */
+const GL=[['Bit','Eng kichik ma\'lumot: 0 yoki 1.'],['Bayt','8 bit. 1 KB ≈ 1 000 bayt, 1 GB ≈ 1 mlrd bayt.'],['Tranzistor','Elektr bilan boshqariladigan mitti kalit.'],['GHz','Taktlar chastotasi: 1 GHz = sekundiga 1 mlrd takt.'],['Yadro','Protsessor ichidagi mustaqil hisoblash bloki.'],['Kesh','Protsessor ichidagi juda tez, kichik xotira.'],['Nanometr (nm)','Metrning milliarddan biri. «3 nm» — texjarayon avlodi nomi.'],['Operatsion tizim','Windows, Linux, macOS: dastur va qurilmalarni boshqaradi.'],['FLOPS','Sekundiga suzuvchi nuqtali amallar soni — hisoblash kuchi o\'lchovi.'],['ALU','Arifmetik-mantiqiy blok: qo\'shadi, ayiradi, solishtiradi.']];
+$('gl').innerHTML=GL.map(g=>`<div class="panel"><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('');
+}
+</script>
+</body>
+</html>

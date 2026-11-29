@@ -1,0 +1,4 @@
+{
+  "trailingSlash": true,
+  "rewrites": [{ "source": "/sohalar/:slug/", "destination": "/sohalar/tez-orada.html" }]
+}

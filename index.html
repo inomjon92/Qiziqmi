@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qanday ishlaydi — qurilmalar va texnologiyalar ichidan</title>
+<meta name="description" content="Kompyuter, smartfon, avtomobil, AES, yadro, raketa va boshqa texnologiyalar qanday yasaladi va qanday ishlaydi. Interaktiv sxemalar, animatsiyalar, viktorinalar — o'zbek tilida.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.hero{min-height:min(88vh,820px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero .fig{min-height:480px}
+.orb{transform-origin:250px 250px;animation:spin 14s linear infinite}.orb.b{animation-duration:20s;animation-direction:reverse}.orb.c{animation-duration:28s}
+.prog{display:flex;align-items:center;gap:14px;margin-top:28px;color:var(--mute);font-size:14px}
+.prog .pbar{flex:1;max-width:260px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.prog .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--m))}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:32px}.hero .fig{min-height:340px}}
+</style>
+</head>
+<body data-root="/">
+<canvas id="stars" aria-hidden="true"></canvas>
+<header id="hdr"></header>
+<main>
+<section class="wrap hero">
+  <div>
+    <span class="kick">Interaktiv ensiklopediya · o'zbek tilida</span>
+    <h1>Dunyo <span class="grad">qanday ishlaydi?</span></h1>
+    <p class="lead" style="margin-top:18px;font-size:20px">Kompyuterdan atom reaktorigacha: har bir texnologiya qanday yasaladi, ichida nima sodir bo'ladi va nega aynan shunday. Jonli sxemalar, simulyatorlar va viktorinalar.</p>
+    <div class="ctl" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn" href="/sohalar/kompyuter/">Kompyuterdan boshlash →</a><a class="btn ghost" href="#sohalar">Barcha sohalar</a></div>
+    <div class="prog"><span id="pc"></span><div class="pbar"><i id="pb"></i></div></div>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 500 500">
+      <defs><radialGradient id="core"><stop offset="0" stop-color="#ff3d9a" stop-opacity=".9"/><stop offset=".5" stop-color="#3ee8ff" stop-opacity=".35"/><stop offset="1" stop-color="#3ee8ff" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="250" cy="250" r="150" fill="url(#core)"/>
+      <g class="s-dim"><circle cx="250" cy="250" r="235" stroke-dasharray="2 10"/><circle cx="250" cy="250" r="120"/></g>
+      <g class="orb"><ellipse cx="250" cy="250" rx="220" ry="74" fill="none" stroke="#3ee8ff" stroke-width="1.6"/><circle cx="470" cy="250" r="8" fill="#3ee8ff"/></g>
+      <g class="orb b"><ellipse cx="250" cy="250" rx="220" ry="74" fill="none" stroke="#ff3d9a" stroke-width="1.6" transform="rotate(60 250 250)"/><circle cx="360" cy="440" r="7" fill="#ff3d9a"/></g>
+      <g class="orb c"><ellipse cx="250" cy="250" rx="220" ry="74" fill="none" stroke="#3ee8ff" stroke-opacity=".7" stroke-width="1.6" transform="rotate(-60 250 250)"/><circle cx="140" cy="440" r="7" fill="#b6ff3e"/></g>
+      <g><circle cx="238" cy="240" r="20" fill="#ff3d9a"/><circle cx="262" cy="244" r="20" fill="#3ee8ff"/><circle cx="250" cy="264" r="20" fill="#ff3d9a"/><circle cx="254" cy="230" r="18" fill="#3ee8ff" opacity=".9"/></g>
+    </svg>
+  </div>
+</section>
+
+<section id="sohalar" class="wrap rv">
+  <span class="kick">17 soha</span>
+  <h2>Sohalar</h2>
+  <p class="lead">Har bir soha — alohida chuqur sahifa. Yangilari bosqichma-bosqich qo'shiladi.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="wrap rv">
+  <div class="g3">
+    <div class="panel"><h3>Jonli sxemalar</h3><p style="color:var(--mute);margin:0">Qismni bosing — u nima qilishini ko'rasiz. Animatsiyalar jarayonni harakatda ko'rsatadi.</p></div>
+    <div class="panel"><h3>Simulyatorlar</h3><p style="color:var(--mute);margin:0">Protsessorni qadamma-qadam boshqaring, bitlarni yoqib-o'chiring, mantiqiy elementlarni sinang.</p></div>
+    <div class="panel"><h3>Viktorinalar</h3><p style="color:var(--mute);margin:0">Har sahifa oxirida 10 savol va izohlar.</p></div>
+  </div>
+</section>
+</main>
+<footer id="ftr"></footer>
+<script src="/assets/site.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=window.SOHALAR,r=S.filter(x=>x.ready).length;
+document.getElementById('pc').textContent=`Tayyor: ${r} / ${S.length}`;
+document.getElementById('pb').style.width=(r/S.length*100)+'%';
+document.getElementById('cards').innerHTML=S.map((x,i)=>`<a class="card${x.ready?' ready':''}" href="/sohalar/${x.slug}/"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${esc(x.t)}</b><span>${esc(x.s)}</span><span class="st">${x.ready?'● Tayyor':'○ Tez orada'}</span></a>`).join('');
+}
+</script>
+</body>
+</html>

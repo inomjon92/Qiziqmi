@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tez orada — Qanday ishlaydi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-root="/">
+<canvas id="stars" aria-hidden="true"></canvas>
+<header id="hdr"></header>
+<main><section class="wrap" style="min-height:70vh;display:flex;flex-direction:column;justify-content:center">
+<span class="kick" id="k">Soha</span>
+<h1><span id="t">Bu soha</span> <span class="grad">qanday ishlaydi</span></h1>
+<p class="lead" style="margin-top:18px" id="s">Bu bo'lim tayyorlanmoqda: jonli sxemalar, ishlab chiqarish bosqichlari, turlari va viktorina bilan.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="btn" href="/sohalar/kompyuter/">Tayyor bo'lim: Kompyuter</a><a class="btn ghost" href="/#sohalar">Barcha sohalar</a><a class="btn ghost" id="nx" hidden></a></div>
+</section></main>
+<footer id="ftr"></footer>
+<script>{const m=location.pathname.match(/sohalar\/([^/]+)/);document.body.dataset.slug=m?m[1]:''}</script>
+<script src="/assets/site.js"></script>
+<script>{
+const S=window.SOHALAR,i=S.findIndex(x=>x.slug===document.body.dataset.slug);
+if(i>=0){const x=S[i];document.title=x.t+' qanday ishlaydi — Qanday ishlaydi';
+document.getElementById('k').textContent=`Soha ${String(i+1).padStart(2,'0')} / ${S.length}`;
+document.getElementById('t').textContent=x.t;
+document.getElementById('s').textContent=x.s+'. Bu bo\'lim tayyorlanmoqda: jonli sxemalar, ishlab chiqarish bosqichlari, turlari va viktorina bilan.';
+const n=S[i+1];if(n){const a=document.getElementById('nx');a.hidden=false;a.href=`/sohalar/${n.slug}/`;a.textContent=`Keyingi: ${n.t} →`}}
+}</script>
+</body>
+</html>
