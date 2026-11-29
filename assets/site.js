@@ -1,10 +1,10 @@
 // Umumiy: sohalar ro'yxati, sarlavha, fon, animatsiyalar
 window.SOHALAR = [
   {slug:'kompyuter',t:'Kompyuter',s:'Protsessor, xotira, turlari',ready:true},
-  {slug:'smartfon',t:'Smartfon',s:'Ekran, chip, aloqa'},
-  {slug:'mikrochip',t:'Mikrochip',s:'Kremniydan protsessorgacha'},
-  {slug:'avtomobil',t:'Avtomobil',s:'Ichki yonuv, elektr, gibrid'},
-  {slug:'batareyalar',t:'Batareyalar',s:'Litiy-ion va kelajak'},
+  {slug:'smartfon',t:'Smartfon',s:'Ekran, chip, aloqa',ready:true},
+  {slug:'mikrochip',t:'Mikrochip',s:'Kremniydan protsessorgacha',ready:true},
+  {slug:'avtomobil',t:'Avtomobil',s:'Ichki yonuv, elektr, gibrid',ready:true},
+  {slug:'batareyalar',t:'Batareyalar',s:'Litiy-ion va kelajak',ready:true},
   {slug:'aes',t:'Atom elektr stansiyasi',s:'Reaktor, bug\', turbina'},
   {slug:'yadro',t:'Yadro texnologiyasi',s:'Bo\'linish va sintez'},
   {slug:'quyosh-shamol',t:'Quyosh va shamol',s:'Panel, turbina, energiya'},
@@ -12,6 +12,7 @@ window.SOHALAR = [
   {slug:'raketa',t:'Raketa',s:'Reaktiv harakat, orbita'},
   {slug:'gps',t:'Sun\'iy yo\'ldosh va GPS',s:'Orbita, atom soati'},
   {slug:'internet',t:'Internet',s:'Paketlar, optik tola'},
+  {slug:'bankomat',t:'Bankomat',s:'Karta, PIN, pul kassetalari'},
   {slug:'suniy-intellekt',t:'Sun\'iy intellekt',s:'Neyron tarmoqlar'},
   {slug:'kvant-kompyuter',t:'Kvant kompyuter',s:'Kubitlar, superpozitsiya'},
   {slug:'robotlar',t:'Robotlar',s:'Sensor, miya, harakat'},
