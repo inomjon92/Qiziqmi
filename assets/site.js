@@ -13,11 +13,11 @@ window.SOHALAR = [
   {slug:'gps',t:'Sun\'iy yo\'ldosh va GPS',s:'Orbita, atom soati',ready:true},
   {slug:'internet',t:'Internet',s:'Paketlar, optik tola',ready:true},
   {slug:'bankomat',t:'Bankomat',s:'Karta, PIN, pul kassetalari',ready:true},
-  {slug:'suniy-intellekt',t:'Sun\'iy intellekt',s:'Neyron tarmoqlar'},
-  {slug:'kvant-kompyuter',t:'Kvant kompyuter',s:'Kubitlar, superpozitsiya'},
-  {slug:'robotlar',t:'Robotlar',s:'Sensor, miya, harakat'},
-  {slug:'3d-printer',t:'3D printer',s:'Qatlam-qatlam ishlab chiqarish'},
-  {slug:'tibbiy-texnika',t:'Tibbiy texnika',s:'MRT, rentgen, UZI'}
+  {slug:'suniy-intellekt',t:'Sun\'iy intellekt',s:'Neyron tarmoqlar',ready:true},
+  {slug:'kvant-kompyuter',t:'Kvant kompyuter',s:'Kubitlar, superpozitsiya',ready:true},
+  {slug:'robotlar',t:'Robotlar',s:'Sensor, miya, harakat',ready:true},
+  {slug:'3d-printer',t:'3D printer',s:'Qatlam-qatlam ishlab chiqarish',ready:true},
+  {slug:'tibbiy-texnika',t:'Tibbiy texnika',s:'MRT, rentgen, UZI',ready:true}
 ];
 {
   const root=document.documentElement;
