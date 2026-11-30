@@ -28,10 +28,37 @@ window.SOHALAR = [
   const hdr=document.getElementById('hdr');
   if(hdr){
     hdr.className='hdr';
-    hdr.innerHTML=`<div class="wrap"><a class="logo" href="${pre}"><i></i>Qanday ishlaydi</a>
-    <nav class="hnav" aria-label="Sohalar">${SOHALAR.filter(x=>x.slug===here).map(x=>`<a href="${pre}sohalar/${x.slug}/"${x.slug===here?' class="on" aria-current="page"':''}>${esc(x.t)}</a>`).join('')}<a href="${pre}#sohalar">Barcha sohalar</a></nav>
-    <button class="tbtn" id="tbtn" aria-label="Yorug'/qorong'i rejim">◐</button></div>`;
+    const ready=SOHALAR.filter(x=>x.ready);
+    hdr.innerHTML=`<div class="wrap"><button class="burger" id="burger" aria-label="Bo'limlar menyusi" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    <a class="logo" href="${pre}"><i></i><span>Qanday <em>ishlaydi</em></span></a>
+    <nav class="hnav" aria-label="Sohalar">${SOHALAR.filter(x=>x.slug===here).map(x=>`<a href="${pre}sohalar/${x.slug}/" class="on" aria-current="page">${esc(x.t)}</a>`).join('')}<a href="${pre}#sohalar">Barcha sohalar</a></nav>
+    <button class="tbtn" id="tbtn" aria-label="Yorug'/qorong'i rejim">◐</button></div><div class="sprog" id="sprog"></div>`;
     document.getElementById('tbtn').onclick=()=>{const n=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=n;try{localStorage.setItem('qi-theme',n)}catch(e){}};
+    // menyu
+    const dr=document.createElement('div');
+    dr.id='drawer';dr.className='drawer';dr.setAttribute('role','dialog');dr.setAttribute('aria-modal','true');dr.setAttribute('aria-label','Bo\'limlar');
+    dr.innerHTML=`<div class="dr-bg" data-close></div><aside class="dr-panel">
+      <div class="dr-top"><a class="logo" href="${pre}"><i></i><span>Qanday <em>ishlaydi</em></span></a><button class="dr-x" data-close aria-label="Yopish">✕</button></div>
+      <label class="dr-search"><input id="drq" type="search" placeholder="Sohani qidiring…" autocomplete="off"><kbd>/</kbd></label>
+      <a class="dr-home${here?'':' on'}" href="${pre}">Bosh sahifa</a>
+      <div class="dr-h">Sohalar · ${ready.length}</div>
+      <ul class="dr-list" id="drl">${SOHALAR.map((x,i)=>`<li data-q="${esc((x.t+' '+x.s).toLowerCase())}"><a href="${pre}sohalar/${x.slug}/"${x.slug===here?' class="on" aria-current="page"':''}><b>${String(i+1).padStart(2,'0')}</b><span>${esc(x.t)}<small>${esc(x.s)}</small></span></a></li>`).join('')}</ul>
+      <p class="dr-empty" id="dre" hidden>Hech narsa topilmadi</p>
+    </aside>`;
+    document.body.appendChild(dr);
+    const bg=document.getElementById('burger'),q=dr.querySelector('#drq');
+    const open=v=>{dr.classList.toggle('open',v);bg.classList.toggle('x',v);bg.setAttribute('aria-expanded',v);document.documentElement.classList.toggle('noscroll',v);if(v){setTimeout(()=>q.focus(),180);const on=dr.querySelector('.dr-list a.on');on&&on.scrollIntoView({block:'center'})}else bg.focus()};
+    bg.onclick=()=>open(!dr.classList.contains('open'));
+    dr.addEventListener('click',e=>{if(e.target.closest('[data-close]'))open(false)});
+    q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;dr.querySelectorAll('.dr-list li').forEach(li=>{const ok=!v||li.dataset.q.includes(v);li.hidden=!ok;if(ok)n++});dr.querySelector('#dre').hidden=n>0});
+    q.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=dr.querySelector('.dr-list li:not([hidden]) a');if(a)location.href=a.href}});
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))open(false);else if((e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open(true)}});
+    // skroll: progress, ixcham sarlavha, yuqoriga tugmasi
+    const sp=document.getElementById('sprog');
+    const up=document.createElement('button');up.className='totop';up.setAttribute('aria-label','Yuqoriga');up.innerHTML='↑';document.body.appendChild(up);
+    up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+    const onS=()=>{const h=document.documentElement.scrollHeight-innerHeight;const p=h>0?scrollY/h:0;sp.style.transform=`scaleX(${p})`;hdr.classList.toggle('mini',scrollY>40);up.classList.toggle('show',scrollY>innerHeight)};
+    addEventListener('scroll',onS,{passive:true});onS();
   }
   const ft=document.getElementById('ftr');
   if(ft)ft.innerHTML=`<div class="wrap"><span>© ${new Date().getFullYear()} Qanday ishlaydi — ta'limiy loyiha</span><span>Raqamlar taxminiy; model va ishlab chiqaruvchiga qarab farq qiladi.</span></div>`;
