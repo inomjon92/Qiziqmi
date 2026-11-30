@@ -6,6 +6,7 @@ import {Mikrochip, MIKROCHIP_TOTAL} from './Mikrochip';
 import {Avtomobil, AVTOMOBIL_TOTAL} from './Avtomobil';
 import {Batareyalar, BATAREYALAR_TOTAL} from './Batareyalar';
 import {Aes, AES_TOTAL} from './Aes';
+import {Yadro, YADRO_TOTAL} from './Yadro';
 
 export const Root: React.FC = () => (
   <>
@@ -15,5 +16,6 @@ export const Root: React.FC = () => (
     <Composition id="avtomobil" component={Avtomobil} durationInFrames={AVTOMOBIL_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="batareyalar" component={Batareyalar} durationInFrames={BATAREYALAR_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="aes" component={Aes} durationInFrames={AES_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="yadro" component={Yadro} durationInFrames={YADRO_TOTAL} fps={30} width={1920} height={1080} />
   </>
 );
