@@ -14,6 +14,7 @@ import {Gps, GPS_TOTAL} from './Gps';
 import {Internet, INTERNET_TOTAL} from './Internet';
 import {Bankomat, BANKOMAT_TOTAL} from './Bankomat';
 import {SuniyIntellekt, AI_TOTAL} from './SuniyIntellekt';
+import {Kvant, KVANT_TOTAL} from './Kvant';
 
 export const Root: React.FC = () => (
   <>
@@ -31,5 +32,6 @@ export const Root: React.FC = () => (
     <Composition id="internet" component={Internet} durationInFrames={INTERNET_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="bankomat" component={Bankomat} durationInFrames={BANKOMAT_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="suniy-intellekt" component={SuniyIntellekt} durationInFrames={AI_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="kvant-kompyuter" component={Kvant} durationInFrames={KVANT_TOTAL} fps={30} width={1920} height={1080} />
   </>
 );
