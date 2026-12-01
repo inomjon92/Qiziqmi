@@ -16,6 +16,7 @@ import {Bankomat, BANKOMAT_TOTAL} from './Bankomat';
 import {SuniyIntellekt, AI_TOTAL} from './SuniyIntellekt';
 import {Kvant, KVANT_TOTAL} from './Kvant';
 import {Robotlar, ROBOT_TOTAL} from './Robotlar';
+import {Printer3D, PRINTER_TOTAL} from './Printer3D';
 
 export const Root: React.FC = () => (
   <>
@@ -35,5 +36,6 @@ export const Root: React.FC = () => (
     <Composition id="suniy-intellekt" component={SuniyIntellekt} durationInFrames={AI_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="kvant-kompyuter" component={Kvant} durationInFrames={KVANT_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="robotlar" component={Robotlar} durationInFrames={ROBOT_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="3d-printer" component={Printer3D} durationInFrames={PRINTER_TOTAL} fps={30} width={1920} height={1080} />
   </>
 );
