@@ -10,6 +10,7 @@ import {Yadro, YADRO_TOTAL} from './Yadro';
 import {QuyoshShamol, QUYOSH_TOTAL} from './QuyoshShamol';
 import {Samolyot, SAMOLYOT_TOTAL} from './Samolyot';
 import {Raketa, RAKETA_TOTAL} from './Raketa';
+import {Gps, GPS_TOTAL} from './Gps';
 
 export const Root: React.FC = () => (
   <>
@@ -23,5 +24,6 @@ export const Root: React.FC = () => (
     <Composition id="quyosh-shamol" component={QuyoshShamol} durationInFrames={QUYOSH_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="samolyot" component={Samolyot} durationInFrames={SAMOLYOT_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="raketa" component={Raketa} durationInFrames={RAKETA_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="gps" component={Gps} durationInFrames={GPS_TOTAL} fps={30} width={1920} height={1080} />
   </>
 );
